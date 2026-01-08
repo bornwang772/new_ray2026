@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>王俊冰 | 资深视频制作指导 (AI创意方向)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #000;
+            color: #f5f5f7;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 20px;
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin-bottom: 40px;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 10vw, 96px);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .title {
+            font-size: clamp(20px, 5vw, 28px);
+            font-weight: 500;
+            color: #86868b;
+            margin-bottom: 40px;
+        }
+
+        .hero .contact {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .hero .contact span {
+            color: #2997ff;
+            font-size: 17px;
+        }
+
+        .section {
+            padding: 120px 0;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-size: clamp(32px, 6vw, 56px);
+            font-weight: 700;
+            margin-bottom: 60px;
+            letter-spacing: -0.01em;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .skill-card {
+            border-radius: 20px;
+            padding: 40px 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                transparent 0%,
+                rgba(255, 255, 255, 0.3) 50%,
+                transparent 100%
+            );
+            transform: rotate(30deg);
+            transition: left 0.5s ease;
+            opacity: 0;
+        }
+
+        .skill-card:hover::before {
+            animation: shine 1s ease-in-out;
+        }
+
+        @keyframes shine {
+            0% {
+                left: -50%;
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                left: 150%;
+                opacity: 0;
+            }
+        }
+
+        .skill-card:nth-child(1) {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        }
+
+        .skill-card:nth-child(2) {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 50%, #43e97b 100%);
+        }
+
+        .skill-card:nth-child(3) {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 50%, #ffecd2 100%);
+        }
+
+        .skill-card:nth-child(4) {
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 50%, #a6c1ee 100%);
+        }
+
+        .skill-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+
+        .skill-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .skill-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #000;
+        }
+
+        .skill-card p {
+            color: #333;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .experience-item {
+            margin-bottom: 60px;
+            padding-left: 30px;
+            border-left: 2px solid #1d1d1f;
+        }
+
+        .experience-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .experience-item h3 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .experience-item .company {
+            font-size: 20px;
+            color: #2997ff;
+            margin-bottom: 10px;
+        }
+
+        .experience-item .period {
+            color: #86868b;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .experience-item .description {
+            color: #a1a1aa;
+            line-height: 1.8;
+        }
+
+        .tools-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .tool-tag {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #f5f5f7;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .education-card {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        .education-card h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .education-card .period {
+            color: #86868b;
+            margin-bottom: 20px;
+        }
+
+        .education-card .description {
+            color: #a1a1aa;
+        }
+
+        .about-text {
+            font-size: clamp(18px, 3vw, 21px);
+            color: #a1a1aa;
+            line-height: 1.8;
+            max-width: 800px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            border-top: 1px solid #1d1d1f;
+            margin-top: 80px;
+        }
+
+        footer p {
+            color: #86868b;
+            font-size: 14px;
+        }
+
+        .skills-card-1 {
+            background: linear-gradient(135deg, #00c6fb 0%, #005bea 100%) !important;
+        }
+
+        .skills-card-2 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+        }
+
+        .skills-card-3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%) !important;
+        }
+
+        .skills-card-1 h3, .skills-card-2 h3, .skills-card-3 h3 {
+            color: #fff;
+        }
+
+        .skills-card-3 p {
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 80px 0;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .skill-card {
+                min-height: auto;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1200px) {
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <section class="hero">
+            <img src="photo.jpg" alt="王俊冰" class="hero-photo">
+            <h1>王俊冰</h1>
+            <p class="title">资深视频制作指导 (AI创意方向)</p>
+            <div class="contact">
+                <span>📱 13811511842</span>
+            </div>
+        </section>
+
+        <section class="section" id="core-advantage">
+            <h2 class="section-title">💡 AI 核心竞争优势</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">✨</div>
+                    <h3>全链路 AI 创作力</h3>
+                    <p>熟练运用 Nana Banana、Midjourney 等工具精准生成高品质商业影像及概念设计图</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🎬</div>
+                    <h3>AI 视频生成与驱动</h3>
+                    <p>深入研究即梦、ComfyUI 等前沿 AI 视频生成技术，能够高效完成从文案到视频的快速原型开发与成品制作</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">⚡</div>
+                    <h3>设计稿自动化</h3>
+                    <p>擅长利用 Lovart 等 AI 工具快速产出多方案设计稿，大幅提升创意提案效率</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🔍</div>
+                    <h3>持续行业洞察</h3>
+                    <p>运营 AI 垂直公众号，长期跟踪 AIGC 最新动态，具备将新技术快速转化为商业生产力的能力</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="skills">
+            <h2 class="section-title">🛠 职业技能组合</h2>
+            <div class="skill-card skills-card-1" style="margin-bottom: 30px; min-height: auto;">
+                <h3>AI 工具链</h3>
+                <div class="tools-list">
+                    <span class="tool-tag">Nana Banana (商业绘图)</span>
+                    <span class="tool-tag">Lovart (设计生成)</span>
+                    <span class="tool-tag">即梦 (视频生成)</span>
+                    <span class="tool-tag">Midjourney</span>
+                    <span class="tool-tag">ComfyUI (节点式工作流)</span>
+                </div>
+            </div>
+            <div class="skill-card skills-card-2" style="margin-bottom: 30px; min-height: auto;">
+                <h3>传统后期/设计</h3>
+                <div class="tools-list">
+                    <span class="tool-tag">After Effects</span>
+                    <span class="tool-tag">Premiere</span>
+                    <span class="tool-tag">Photoshop</span>
+                    <span class="tool-tag">Illustrator</span>
+                    <span class="tool-tag">C4D</span>
+                </div>
+            </div>
+            <div class="skill-card skills-card-3" style="min-height: auto;">
+                <h3>综合能力</h3>
+                <p>能够独立完成创意策划、视频剪辑、后期包装及 3D 动画制作，确保 AI 产出能完美融入商业工业流程</p>
+            </div>
+        </section>
+
+        <section class="section" id="experience">
+            <h2 class="section-title">🚀 职业经历</h2>
+            <div class="experience-item">
+                <h3>视频制作指导 (Video Production Director)</h3>
+                <p class="company">WPP 旗下 VML</p>
+                <p class="period">2013 - 2024</p>
+                <p class="description">
+                    为雷克萨斯、宝马 Mini、淘宝、优酷、英特尔、戴尔、伊利等国际品牌提供高水准视频创意与执行。在后期制作中引入 AI 工作流，利用 AI 工具辅助分镜设计与视觉参考生成，显著缩短沟通成本并提升创意落地效果。
+                </p>
+</div>
+            <div class="experience-item">
+                <h3>视频设计师 (Video Designer)</h3>
+                <p class="company">北京电众</p>
+                <p class="period">2011 - 2013</p>
+                <p class="description">服务品牌包括联想、伊利、东风雪铁龙等</p>
+            </div>
+        </section>
+
+        <section class="section" id="education">
+            <h2 class="section-title">🎓 教育背景</h2>
+            <div class="education-card">
+                <h3>北京工商大学 | 广告学专业</h3>
+                <p class="period">2006 - 2010</p>
+                <p class="description">核心课程：广告心理学、影视广告、平面设计、动画基础等</p>
+                <p class="description" style="margin-top: 15px;">获奖经历：作品入围金犊奖、大学生广告大赛等</p>
+            </div>
+        </section>
+
+        <section class="section" id="about">
+            <h2 class="section-title">🌟 个人评价</h2>
+            <div class="about-text">
+                <p style="margin-bottom: 30px;">技术与艺术的跨界者：拥有扎实的艺术设计功底与多年的行业经验，对细节有近乎苛刻的追求。</p>
+                <p style="margin-bottom: 30px;">热衷探索：乐于探索与众不同的创意方案，能将 AI 的无限可能与传统品牌的美学要求深度结合。</p>
+                <p>团队领袖：热爱篮球，深谙团队协作与精神配合的重要性，具备优秀的沟通与跨部门协作技巧。</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 王俊冰 | 用 AI 重新定义创意</p>
+        </footer>
+    </div>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
