@@ -897,6 +897,65 @@
             });
         });
 
+        const heroPhoto = document.querySelector('.hero-photo');
+        if (heroPhoto) {
+            const createParticle = (x, y, angle) => {
+                const particle = document.createElement('div');
+                const size = Math.random() * 8 + 4;
+                const distance = Math.random() * 100 + 80;
+                const duration = Math.random() * 0.5 + 0.4;
+                const hue = Math.random() * 60 + 200;
+
+                particle.style.cssText = `
+                    position: fixed;
+                    left: ${x}px;
+                    top: ${y}px;
+                    width: ${size}px;
+                    height: ${size}px;
+                    background: hsl(${hue}, 80%, 70%);
+                    border-radius: 50%;
+                    pointer-events: none;
+                    z-index: 1000;
+                    transform: translate(-50%, -50%);
+                `;
+
+                document.body.appendChild(particle);
+
+                const destX = x + Math.cos(angle) * distance;
+                const destY = y + Math.sin(angle) * distance;
+
+                particle.animate([
+                    { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+                    { transform: `translate(${destX - x - 50}px, ${destY - y - 50}px) scale(0)`, opacity: 0 }
+                ], {
+                    duration: duration * 1000,
+                    easing: 'cubic-bezier(0, 0.5, 0.5, 1)'
+                }).onfinish = () => particle.remove();
+            };
+
+            const createBurst = (x, y) => {
+                const particleCount = 20;
+                for (let i = 0; i < particleCount; i++) {
+                    const angle = (i / particleCount) * Math.PI * 2;
+                    setTimeout(() => createParticle(x, y, angle), i * 15);
+                }
+                for (let i = 0; i < particleCount; i++) {
+                    const angle = (i / particleCount) * Math.PI * 2 + Math.PI;
+                    setTimeout(() => createParticle(x, y, angle), i * 15 + 100);
+                }
+            };
+
+            heroPhoto.addEventListener('click', (e) => {
+                createBurst(e.clientX, e.clientY);
+            });
+
+            heroPhoto.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                const touch = e.touches[0];
+                createBurst(touch.clientX, touch.clientY);
+            }, { passive: false });
+        }
+
         document.querySelectorAll('.skill-card').forEach(card => {
             card.addEventListener('click', function(e) {
                 const ripple = document.createElement('div');
